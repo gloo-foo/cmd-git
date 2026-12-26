@@ -1,4 +1,4 @@
-// Package alias provides the unprefixed name for the git command.
+// Package alias provides the package name git for the git command.
 //
 //	import git "github.com/gloo-foo/cmd-git/alias"
 //	git.Git("status", "--short")
@@ -10,5 +10,8 @@ import (
 	command "github.com/gloo-foo/cmd-git"
 )
 
-// Git re-exports the constructor by delegation, preserving its exact signature.
-func Git(args ...command.GitArg) gloo.Command[[]byte, []byte] { return command.Git(args...) }
+// Arg is an argument of git.
+type Arg = command.GitArg
+
+// Git runs git; see the command package.
+func Git(args ...Arg) gloo.Command[[]byte, []byte] { return command.Git(args...) }

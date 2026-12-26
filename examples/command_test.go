@@ -1,14 +1,19 @@
 package git_test
 
 import (
+	"os"
+
+	gloo "github.com/gloo-foo/framework"
+
 	git "github.com/gloo-foo/cmd-git/alias"
 )
 
-// ExampleGit shows how to construct a git subcommand as a composable Command.
-// The subprocess is not executed here — running it would require a working git
-// install and a non-deterministic repository state — so the constructed Command
-// is simply discarded.
 func ExampleGit() {
-	cmd := git.Git("status", "--short")
-	_ = cmd
+	// echo hello | git hash-object --stdin
+	in := gloo.SliceSource([][]byte{[]byte("hello")})
+	if _, err := gloo.Run(in, gloo.ByteWriteTo(os.Stdout), git.Git("hash-object", "--stdin")); err != nil {
+		panic(err)
+	}
+	// Output:
+	// ce013625030ba8dba906f756967f9e9ca394464a
 }
